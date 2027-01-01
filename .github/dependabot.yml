@@ -1,0 +1,43 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: America/Los_Angeles
+    cooldown:
+      default-days: 10
+    commit-message:
+      prefix: chore(deps)
+    versioning-strategy: increase-if-necessary
+    ignore:
+      # Keep the development toolchain compatible with Node.js 18.
+      - dependency-name: lint-staged
+        versions: ['>=16']
+    groups:
+      jest:
+        patterns: ['jest', '@types/jest', '@swc/jest']
+      swc:
+        patterns: ['@swc/*']
+      non-major:
+        patterns: ['*']
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: America/Los_Angeles
+    cooldown:
+      default-days: 3
+      exclude: ['promptfoo/*']
+    commit-message:
+      prefix: chore(deps)
+    groups:
+      github-actions:
+        patterns: ['*']
+        update-types: [minor, patch]
